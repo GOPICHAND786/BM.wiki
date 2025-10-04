@@ -7,10 +7,9 @@ dependencies:
 Then, implement _sendProfileData like this:
 dart
 
-***
-
+```
+    
 import 'package:flutter_libserialport/flutter_libserialport.dart';
-
 Future<void> _sendProfileData(BlendProfile profile) async {
   try {
     // Replace with your actual serial port name (e.g., COM3, /dev/ttyUSB0)
@@ -52,15 +51,15 @@ List<int> _formatBlendProfile(BlendProfile profile) {
 }
 
 
-***
+```
 
 🔧 Notes for Integration
-Serial Port Name: On Android HMI, you’ll need to identify the correct serial port path (e.g., /dev/ttyS1). You can list available ports using SerialPort.availablePorts.
-RS485 Adapter: Ensure your HMI hardware supports RS485 or has a USB-to-RS485 converter.
-Protocol: The PIC24 must be programmed to parse the byte format you send. You may want to use a checksum or CRC for reliability.
-Permissions: On Android, you’ll need USB host permissions and possibly native code to access serial ports. Consider using a platform channel if flutter_libserialport doesn’t support your hardware directly.
+* Serial Port Name: On Android HMI, you’ll need to identify the correct serial port path (e.g., /dev/ttyS1). You can list available ports using SerialPort.availablePorts.
+* RS485 Adapter: Ensure your HMI hardware supports RS485 or has a USB-to-RS485 converter.
+* Protocol: The PIC24 must be programmed to parse the byte format you send. You may want to use a checksum or CRC for reliability.
+* Permissions: On Android, you’ll need USB host permissions and possibly native code to access serial ports. Consider using a platform channel if flutter_libserialport doesn’t support your hardware directly.
 
-
+```
 # **To test RS485 communication from your Android mobile device (running your Flutter HMI app) to the PIC24 microcontroller, you’ll need to connect the mobile to the microcontroller using a USB-to-RS485 adapter and access the correct serial port exposed by Android. Here's how to do it:**
 🧪 Step-by-Step Testing Setup
 1. 🔌 Hardware Requirements
@@ -91,7 +90,7 @@ Android requires USB host permissions to access serial devices.
 If flutter_libserialport doesn’t detect the adapter, you may need to use a native plugin like usb_serial or write a platform channel to access the USB device directly.
 
 
-***
+```
 
 second part
 🧠 Overview of the Communication Flow
@@ -100,6 +99,7 @@ PIC24 microcontroller receives this stream via UART configured for RS485.
 The firmware parses the data and triggers motor control logic based on speed and duration.
 ⚙️ PIC24 UART Setup for RS485
 Assuming you're using MPLAB X with XC16 compiler, here’s a basic setup:
+```
 1. UART Initialization
 c
 void UART_Init(void) {
@@ -157,10 +157,11 @@ void operateMotor(uint8_t speed, uint8_t duration) {
     __delay_ms(duration * 1000);
     stopMotor();
 }
+```
 ✅ Tips for Reliable Communication
-Add checksum or CRC if needed for error detection.
-Use interrupt-based UART RX for better performance.
-Ensure baud rate and framing match exactly between HMI and PIC24.
-Use logic analyzer or serial monitor to debug the byte stream.
+* Add checksum or CRC if needed for error detection.
+* Use interrupt-based UART RX for better performance.
+* Ensure baud rate and framing match exactly between HMI and PIC24.
+* Use logic analyzer or serial monitor to debug the byte stream.
 
 
