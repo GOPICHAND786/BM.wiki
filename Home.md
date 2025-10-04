@@ -6,13 +6,15 @@ dependencies:
   flutter_libserialport: ^0.3.0
 Then, implement _sendProfileData like this:
 dart
+
+***
+
 import 'package:flutter_libserialport/flutter_libserialport.dart';
 
 Future<void> _sendProfileData(BlendProfile profile) async {
   try {
     // Replace with your actual serial port name (e.g., COM3, /dev/ttyUSB0)
     final port = SerialPort('COM3'); // Adjust based on your HMI device
-
     if (!port.openReadWrite()) {
       throw Exception('Failed to open serial port');
     }
@@ -48,6 +50,10 @@ List<int> _formatBlendProfile(BlendProfile profile) {
   // Simple protocol: [Start Byte, Speed, Duration, End Byte]
   return [0xAA, speed, duration, 0xFF];
 }
+
+
+***
+
 🔧 Notes for Integration
 Serial Port Name: On Android HMI, you’ll need to identify the correct serial port path (e.g., /dev/ttyS1). You can list available ports using SerialPort.availablePorts.
 RS485 Adapter: Ensure your HMI hardware supports RS485 or has a USB-to-RS485 converter.
@@ -84,6 +90,8 @@ You can use a logic analyzer or serial monitor to verify the signal on the RS485
 Android requires USB host permissions to access serial devices.
 If flutter_libserialport doesn’t detect the adapter, you may need to use a native plugin like usb_serial or write a platform channel to access the USB device directly.
 
+
+***
 
 second part
 🧠 Overview of the Communication Flow
